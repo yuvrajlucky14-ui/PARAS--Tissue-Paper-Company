@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Shree Paras Nath Tissues | Premium Collection</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES FOR LUXURY THEME --- */
+        :root {
+            --bg-color: #fcfcfc;
+            --surface-color: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-gold: #c5a059;
+            --accent-blue: #2c3e50;
+            --border-color: #eaeaea;
+            
+            /* Ultra-smooth cinematic easing for premium feel */
+            --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-book: cubic-bezier(0.645, 0.045, 0.355, 1);
+            
+            /* Responsive Book Sizing Variables */
+            --book-w: 400px;
+            --book-h: 550px;
+        }
+
+        /* Perfect Mobile Book Sizing */
+        @media (max-width: 900px) {
+            :root { --book-w: 320px; --book-h: 480px; }
+        }
+        @media (max-width: 600px) {
+            /* Taller aspect ratio for mobile to prevent text overflow */
+            :root { --book-w: 48vw; --book-h: 88vw; }
+        }
+
+        /* --- GLOBAL RESET & MOBILE FIXES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html, body {
+            overflow-x: hidden; 
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            background-color: #f0f0f0;
+        }
+
+        /* --- NAVIGATION --- */
+        .glass-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.5s var(--ease-reveal);
+        }
+
+        .brand-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        .print-btn {
+            background: var(--text-primary);
+            color: var(--surface-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: clamp(0.8rem, 2vw, 1rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background: var(--accent-gold);
+            transform: scale(1.05);
+        }
+
+        /* 🌟🌟🌟 PREMIUM STARTUP ANIMATIONS (HERO SECTION) 🌟🌟🌟 */
+        @keyframes textCurtainReveal {
+            0% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateY(40px); }
+            100% { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); }
+        }
+        @keyframes smoothFadeScale {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .hero-title {
+            animation: textCurtainReveal 1.4s var(--ease-reveal) forwards;
+        }
+        .hero-subtitle {
+            opacity: 0;
+            animation: smoothFadeScale 1.2s var(--ease-reveal) 0.3s forwards;
+        }
+        .hero-indicator {
+            opacity: 0;
+            animation: smoothFadeScale 1.2s var(--ease-reveal) 0.6s forwards, float 2.5s infinite ease-in-out 1.8s;
+        }
+
+        /* 🌟🌟🌟 UPGRADED CINEMATIC SCROLL ANIMATIONS 🌟🌟🌟 */
+        
+        .anim-text-reveal {
+            opacity: 0;
+            clip-path: inset(100% 0 0 0);
+            transform: translateY(40px);
+            transition: opacity 1.2s var(--ease-reveal), 
+                        clip-path 1.2s var(--ease-reveal),
+                        transform 1.2s var(--ease-reveal);
+            will-change: transform, opacity, clip-path;
+        }
+        .anim-text-reveal.active {
+            opacity: 1;
+            clip-path: inset(0 0 0 0);
+            transform: translateY(0);
+        }
+
+        .anim-3d-lift {
+            opacity: 0;
+            transform: translateY(60px) scale(0.95) rotateX(-5deg);
+            transform-origin: center bottom;
+            transition: opacity 1.4s var(--ease-reveal),
+                        transform 1.4s var(--ease-reveal);
+            will-change: transform, opacity;
+        }
+        .anim-3d-lift.active {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotateX(0);
+        }
+
+        .anim-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s var(--ease-reveal), 
+                        transform 1s var(--ease-reveal);
+            will-change: transform, opacity;
+        }
+        .anim-fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #ffffff 0%, #f4f4f4 100%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            max-width: 600px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(-50%); }
+            50% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        /* --- LAYOUT COMPONENTS --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 15px; }
+        .section-header p { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* --- IMAGE GRIDS --- */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; perspective: 1000px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; perspective: 1000px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; perspective: 1000px; }
+
+        /* --- PRODUCT CARDS --- */
+        .product-card {
+            background: var(--surface-color);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            transition: transform 0.6s var(--ease-reveal), box-shadow 0.6s var(--ease-reveal);
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 35px 50px rgba(0,0,0,0.08);
+        }
+
+        .img-wrapper { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+        /* Ultra smooth image hover zoom */
+        .img-wrapper img { transition: transform 1.5s var(--ease-reveal); height: 100%; }
+        .product-card:hover .img-wrapper img { transform: scale(1.08); }
+
+        .card-content { padding: 25px; }
+        .card-title { font-size: 1.4rem; margin-bottom: 10px; }
+
+        .badge-container { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .badge {
+            background: var(--bg-color); color: var(--text-secondary); padding: 5px 10px;
+            border-radius: 4px; font-size: 0.75rem; font-weight: 500; border: 1px solid var(--border-color);
+        }
+
+        /* --- FEATURE SPLIT --- */
+        .feature-split { display: flex; align-items: center; gap: 50px; margin-bottom: 80px; width: 100%; }
+        .feature-split:nth-child(even) { flex-direction: row-reverse; }
+        .feature-img { flex: 1; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.08); width: 100%; }
+        .feature-text { flex: 1; width: 100%; }
+        .feature-text h3 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 20px; }
+
+        /* --- LIFESTYLE GALLERY --- */
+        .gallery-masonry { column-count: 3; column-gap: 20px; }
+        .gallery-item { break-inside: avoid; margin-bottom: 20px; border-radius: 12px; overflow: hidden; }
+        .gallery-item img { border-radius: 12px; transition: transform 0.8s var(--ease-reveal); }
+        .gallery-item:hover img { transform: scale(1.04); }
+
+
+        /* 🌟🌟🌟 FIXED, BUG-FREE 3D BOOK (UPDATED WITH MOBILE FIXES) 🌟🌟🌟 */
+        .book-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden; 
+            border-top: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .book-scene {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 3000px;
+            padding: 40px 0;
+        }
+
+        .flipbook {
+            position: relative;
+            width: var(--book-w);
+            height: var(--book-h);
+            transition: transform 1s var(--ease-book);
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .book-page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: left center;
+            -webkit-transform-style: preserve-3d; 
+            transform-style: preserve-3d;
+            transition: transform 1.2s var(--ease-book);
+            border-radius: 4px 12px 12px 4px;
+            will-change: transform;
+        }
+
+        .book-front, .book-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; 
+            backface-visibility: hidden;
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 20px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-radius: 4px 12px 12px 4px;
+            box-shadow: inset -10px 0 30px rgba(0,0,0,0.03), 0 15px 40px rgba(0,0,0,0.15);
+            transform-style: preserve-3d; 
+            -webkit-transform-style: preserve-3d; 
+            overflow: hidden; /* Added to hard-stop any bleeding text */
+        }
+
+        .book-front { 
+            transform: rotateY(0deg) translateZ(1px); 
+            -webkit-transform: rotateY(0deg) translateZ(1px); 
+        }
+        .book-back {
+            transform: rotateY(180deg) translateZ(1px);
+            -webkit-transform: rotateY(180deg) translateZ(1px);
+            border-radius: 12px 4px 4px 12px;
+            box-shadow: inset 10px 0 30px rgba(0,0,0,0.03), 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .book-page.flipped { transform: rotateY(-180deg); }
+
+        .page-cover .book-front { background: var(--accent-blue); color: var(--surface-color); border-left: 20px solid #1a252f; }
+        .page-cover .book-back { border-right: 20px solid #1a252f; }
+
+        /* 3D Pop-out Feature */
+        .pop-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 38%; 
+            margin-bottom: 12px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+
+        .pop-item {
+            width: 85%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            transform: translateZ(0) scale(1);
+            transition: transform 1s var(--ease-book);
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+
+        .active-pop .pop-item {
+            transform: translateZ(60px) scale(1.15) translateY(-10px);
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));
+        }
+
+        /* Inner Book Typography */
+        .book-title { font-size: clamp(1rem, 3vw, 1.4rem); margin-bottom: 6px; line-height: 1.2; }
+        .book-desc { font-size: clamp(0.75rem, 1.5vw, 0.9rem); color: var(--text-secondary); line-height: 1.4; }
+
+        /* Controls */
+        .book-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            z-index: 10;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .book-btn {
+            background: var(--accent-blue);
+            color: var(--surface-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .book-btn:hover { background: var(--text-primary); transform: translateY(-2px); }
+        .book-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        
+        .print-book-btn { background: var(--accent-gold); font-weight: 600; box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2); }
+        .print-book-btn:hover { background: #b38e4a; }
+
+
+        /* --- FOOTER --- */
+        .footer {
+            background: var(--accent-blue); color: var(--surface-color);
+            padding: 80px 5%; text-align: center;
+        }
+        .footer h2 { color: var(--accent-gold); margin-bottom: 20px; font-size: clamp(2rem, 5vw, 3rem); }
+        .footer-cta {
+            display: inline-block; background: var(--surface-color); color: var(--text-primary);
+            padding: 15px 35px; border-radius: 50px; text-decoration: none;
+            font-size: 1.1rem; font-weight: 600; margin-top: 20px; transition: all 0.3s ease;
+        }
+        .footer-cta:hover { background: var(--accent-gold); color: var(--surface-color); transform: translateY(-5px); }
+
+        /* --- MOBILE LAYOUT ADJUSTMENTS --- */
+        @media (max-width: 900px) {
+            .feature-split, .feature-split:nth-child(even) { flex-direction: column; gap: 30px; margin-bottom: 60px; }
+            .gallery-masonry { column-count: 2; }
+            .section { padding: 60px 5%; }
+        }
+
+        @media (max-width: 600px) {
+            .gallery-masonry { column-count: 1; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .book-controls { gap: 10px; }
+            .book-btn { padding: 10px 18px; font-size: 0.9rem; }
+            
+            /* 🔥 CRITICAL MOBILE FIXES FOR TEXT OVERFLOW 🔥 */
+            .book-front, .book-back { padding: 12px; } /* Reduced padding to maximize inner space */
+            .book-title { font-size: 0.85rem; margin-bottom: 3px; } /* Strictly smaller font for mobile */
+            .book-desc { font-size: 0.65rem; line-height: 1.25; margin-bottom: 0; } /* Strictly smaller description */
+            .badge { padding: 3px 6px; font-size: 0.6rem; }
+            .badge-container { margin-bottom: 8px; }
+            .pop-container { height: 28%; margin-bottom: 8px; } /* Shrunk image container dramatically to give text room */
+            
+            /* Thinner spine on mobile */
+            .page-cover .book-front { border-left: 10px solid #1a252f; }
+            .page-cover .book-back { border-right: 10px solid #1a252f; }
+        }
+
+        /* --- PRINT STYLESHEET --- */
+        @media print {
+            .glass-nav, .scroll-indicator, .footer-cta, .book-controls { display: none !important; }
+            body { background: white !important; color: black !important; }
+            body.print-book-only header, body.print-book-only section:not(.book-section), body.print-book-only footer { display: none !important; }
+            .hero { height: auto; padding: 50px 0; page-break-after: always;}
+            .section { padding: 20px 0; max-width: 100%; margin: 0; }
+            .product-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; page-break-inside: avoid; margin-bottom: 20px;}
+            
+            /* Turn off animations for printing */
+            .anim-text-reveal, .anim-3d-lift, .anim-fade-up { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
+            
+            .gallery-masonry { column-count: 2; }
+            .feature-split { flex-direction: row !important; page-break-inside: avoid; align-items: flex-start;}
+            
+            /* Flatten Book for PDF */
+            .book-section { display: block !important; background: white !important; padding: 0 !important; border: none !important; page-break-before: always; }
+            .book-scene { min-height: auto !important; perspective: none !important; display: block !important; padding: 0 !important; transform: none !important; }
+            .flipbook { width: 100% !important; height: auto !important; transform: none !important; display: block !important; }
+            .book-page { position: relative !important; display: block !important; transform: none !important; margin-bottom: 40px; }
+            .book-front, .book-back { position: relative !important; display: block !important; transform: none !important; width: 100% !important; height: auto !important; page-break-inside: avoid; border: 1px solid #ddd !important; box-shadow: none !important; margin-bottom: 20px; padding: 30px !important; background: #fdfdfd !important;}
+            .pop-container { height: auto !important; transform: none !important; perspective: none !important; margin-bottom: 15px;}
+            .pop-item { transform: none !important; filter: none !important; width: 100% !important; max-width: 250px; margin: 0 auto; display: block;}
+            .flipped { transform: none !important; }
+            .page-cover .book-front, .page-cover .book-back { border: 2px solid var(--accent-blue) !important; color: black !important; background: white !important;}
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="glass-nav" id="navbar">
+        <div class="brand-logo">Shree Paras Nath</div>
+        <button class="print-btn" onclick="window.print()">Print Website</button>
+    </nav>
+
+    <header class="hero">
+        <h1 class="hero-title">Gentle Touch. <br>Finest Quality.</h1>
+        <p class="hero-subtitle">"A Touch Above The Rest" — Premium virgin content tissues for wholesalers and traders.</p>
+        <div class="scroll-indicator hero-indicator">Scroll to Discover</div>
+    </header>
+
+    <section class="section bg-white">
+        <div class="section-header anim-text-reveal">
+            <h2>Paras Serviettes</h2>
+            <p>Extraordinaire Collection. Single & 2-Ply options available in classic white and vibrant colors for a touch of elegance.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="product-card anim-3d-lift">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.14.jpeg" alt="Paras Serviette Pack"></div>
+                <div class="card-content">
+                    <h3 class="card-title">Classic White</h3>
+                    <div class="badge-container"><span class="badge">2 Ply</span><span class="badge">Extraordinaire</span></div>
+                </div>
+            </div>
+            <div class="product-card anim-3d-lift delay-1">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.13 (1).jpeg" alt="Paras Red Pack"></div>
+                <div class="card-content">
+                    <h3 class="card-title">Crimson Red</h3>
+                    <div class="badge-container"><span class="badge">2 Ply</span><span class="badge">Premium Color</span></div>
+                </div>
+            </div>
+            <div class="product-card anim-3d-lift delay-2">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.12.jpeg" alt="Paras Pink Pack"></div>
+                <div class="card-content">
+                    <h3 class="card-title">Blush Pink</h3>
+                    <div class="badge-container"><span class="badge">1 Ply</span><span class="badge">Elegant Decor</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 40px;">
+            <div class="product-card anim-3d-lift">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.14 (1).jpeg" alt="Multiple Packs"></div>
+                <div class="card-content">
+                    <h3 class="card-title">Bulk Assortment</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Available in striking Royal Blue and Crimson Red bulk packaging.</p>
+                </div>
+            </div>
+            <div class="product-card anim-3d-lift delay-1">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.12 (1).jpeg" alt="Stacked Packs"></div>
+                <div class="card-content">
+                    <h3 class="card-title">The Vibrant Collection</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Elevate table settings with our colored single-ply variations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--surface-color);">
+        <div class="section-header anim-text-reveal">
+            <h2>Paras Prime Napkins</h2>
+            <p>Premium soft napkins packed with care. High moisture uptake designed for professional and domestic excellence.</p>
+        </div>
+
+        <div class="grid-4">
+            <div class="product-card anim-3d-lift">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.16.jpeg" alt="Premium Napkins Colors"></div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 1.2rem;">Multi-Color Pack</h3>
+                    <div class="badge-container"><span class="badge">Single Ply</span></div>
+                </div>
+            </div>
+            <div class="product-card anim-3d-lift delay-1">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.15.jpeg" alt="Premium Napkins Orange"></div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 1.2rem;">Amber Orange</h3>
+                    <div class="badge-container"><span class="badge">Single Ply</span></div>
+                </div>
+            </div>
+            <div class="product-card anim-3d-lift delay-2">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.15 (1).jpeg" alt="Premium Napkins Pink"></div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 1.2rem;">Soft Magenta</h3>
+                    <div class="badge-container"><span class="badge">Single Ply</span></div>
+                </div>
+            </div>
+            <div class="product-card anim-3d-lift delay-3">
+                <div class="img-wrapper"><img src="WhatsApp Image 2026-04-15 at 00.08.14 (2).jpeg" alt="Premium Napkins Blue"></div>
+                <div class="card-content">
+                    <h3 class="card-title" style="font-size: 1.2rem;">Ocean Blue</h3>
+                    <div class="badge-container"><span class="badge">Single Ply</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="anim-3d-lift delay-1" style="margin-top: 40px; border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.05);">
+            <img src="WhatsApp Image 2026-04-15 at 00.08.15 (2).jpeg" alt="Stacked Napkins" style="max-height: 500px; object-fit: cover;">
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="feature-split">
+            <div class="feature-img anim-3d-lift">
+                <img src="WhatsApp Image 2026-04-15 at 00.08.17.jpeg" alt="Toilet Roll Cover">
+            </div>
+            <div class="feature-text anim-fade-up delay-1">
+                <h3>Paras Toilet Rolls</h3>
+                <div class="badge-container"><span class="badge">6 Rolls Pack</span><span class="badge">Gentle Touch</span></div>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 20px;">
+                    Experience unparalleled comfort with our signature toilet rolls. Manufactured with 100% virgin content, they offer a skin-friendly, gentle touch while maintaining superior structural integrity and high moisture uptake.
+                </p>
+                <img src="WhatsApp Image 2026-04-15 at 00.08.16 (2).jpeg" alt="Toilet Roll 2 Ply" style="width: 150px; border-radius: 10px; border: 1px solid var(--border-color);">
+            </div>
+        </div>
+
+        <div class="feature-split">
+            <div class="feature-img anim-3d-lift">
+                <img src="WhatsApp Image 2026-04-15 at 00.08.11.jpeg" alt="Kitchen Towels">
+            </div>
+            <div class="feature-text anim-fade-up delay-1">
+                <h3>2-in-1 Kitchen Towels</h3>
+                <div class="badge-container"><span class="badge">2 Ply</span><span class="badge">Ultra Absorbent</span></div>
+                <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 20px;">
+                    Heavy-duty performance for any culinary environment. These multi-purpose kitchen towels quickly absorb spills and tackle grease without tearing.
+                </p>
+                <img src="WhatsApp Image 2026-04-15 at 00.08.11 (1).jpeg" alt="Kitchen Towel Roll" style="width: 150px; border-radius: 10px; border: 1px solid var(--border-color);">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--surface-color);">
+        <div class="section-header anim-text-reveal">
+            <h2>The Complete Experience</h2>
+            <p>Elegance and utility captured in real-world environments.</p>
+        </div>
+
+        <div class="gallery-masonry">
+            <div class="gallery-item anim-3d-lift"><img src="WhatsApp Image 2026-04-15 at 00.08.17 (1).jpeg" alt="Toilet roll on sink"></div>
+            <div class="gallery-item anim-3d-lift delay-1"><img src="WhatsApp Image 2026-04-15 at 00.08.13.jpeg" alt="Discover Elegance"></div>
+            <div class="gallery-item anim-3d-lift delay-2"><img src="chefusingtissuepaper.jpeg" alt="Chef using tissues"></div>
+            <div class="gallery-item anim-3d-lift"><img src="pullingtoiletpaper.jpg" alt="Pulling toilet paper"></div>
+            <div class="gallery-item anim-3d-lift delay-1"><img src="WhatsApp Image 2026-04-15 at 00.08.13 (2).jpeg" alt="Serviettes on marble"></div>
+            <div class="gallery-item anim-3d-lift delay-2"><img src="WhatsApp Image 2026-04-15 at 00.08.11 (2).jpeg" alt="Serviettes fanned out"></div>
+            <div class="gallery-item anim-3d-lift"><img src="WhatsApp Image 2026-04-15 at 00.08.10.jpeg" alt="Additional Product View 1"></div>
+            <div class="gallery-item anim-3d-lift delay-1"><img src="WhatsApp Image 2026-04-15 at 00.08.10 (2).jpeg" alt="Additional Product View 2"></div>
+            <div class="gallery-item anim-3d-lift delay-2"><img src="WhatsApp Image 2026-04-15 at 00.08.10 (1).jpeg" alt="Additional Product View 3"></div>
+            <div class="gallery-item anim-3d-lift"><img src="WhatsApp Image 2026-04-15 at 00.08.09 (1).jpeg" alt="Additional Product View 4"></div>
+            <div class="gallery-item anim-3d-lift delay-1"><img src="WhatsApp Image 2026-04-15 at 00.08.09 (2).jpeg" alt="Additional Product View 5"></div>
+            <div class="gallery-item anim-3d-lift delay-2"><img src="parashtissuebluebox.jpeg" alt="Additional Product View 6"></div>
+        </div>
+    </section>
+
+    <section class="book-section" id="book-section-anchor">
+        <div class="section-header anim-text-reveal" style="margin-bottom: 20px;">
+            <h2>Interactive 3D Lookbook</h2>
+            <p>Flip through the catalog pages to explore our full range in detail.</p>
+        </div>
+
+        <div class="book-scene anim-fade-up delay-1">
+            <div class="flipbook" id="flipbook">
+                
+                <div class="book-page page-cover">
+                    <div class="book-front">
+                        <h2 class="book-title" style="color: var(--accent-gold);">Shree<br>Paras Nath</h2>
+                        <div style="width: 25%; height: 2px; background: var(--accent-gold); margin: 0 auto 15px;"></div>
+                        <p style="font-weight: 300; letter-spacing: 2px; font-size: 0.85rem;">PREMIUM COLLECTION</p>
+                        <p style="position: absolute; bottom: 25px; font-size: 0.7rem; opacity: 0.6;">A Touch Above The Rest</p>
+                    </div>
+                    <div class="book-back">
+                        <h3 class="book-title">The Paras Promise</h3>
+                        <p class="book-desc">We don't just manufacture tissues; we engineer comfort. Using the finest 100% virgin pulp, we create products that speak volumes through their silent, cloud-like touch. Elevate your standard of care.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.14.jpeg" alt="Paras Serviette" class="pop-item">
+                        </div>
+                        <h3 class="book-title">The Classic Serviette</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">2 Ply</span><span class="badge">Extraordinaire</span></div>
+                        <p class="book-desc">Woven for absolute elegance. Transform an ordinary table into a fine dining canvas, where supreme softness meets unparalleled structural strength.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.13 (1).jpeg" alt="Crimson Red Serviette" class="pop-item">
+                        </div>
+                        <h3 class="book-title">Crimson Elegance</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">2 Ply</span><span class="badge">Vibrant Color</span></div>
+                        <p class="book-desc">Command attention. Deliver a bold, passionate splash of color to your events, safely crafted with premium, bleed-resistant dyes.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.15.jpeg" alt="Prime Napkins Orange" class="pop-item">
+                        </div>
+                        <h3 class="book-title">Amber Prime Napkins</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Single Ply</span><span class="badge">Virgin Pulp</span></div>
+                        <p class="book-desc">Radiate warmth. Bring a subtle, sophisticated glow to your decor, perfectly balancing aesthetic brilliance with everyday practicality.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.16.jpeg" alt="Multi Color Pack" class="pop-item">
+                        </div>
+                        <h3 class="book-title">The Vibrant Palette</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Assortment Pack</span></div>
+                        <p class="book-desc">A symphony of colors. Curate your venue's atmosphere with our versatile spectrum of napkins, engineered for maximum moisture retention.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="parashtissuebluebox.jpeg" alt="Facial Tissues" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">Boutique Facial Tissues</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Ultra Soft</span><span class="badge">Sensitive</span></div>
+                        <p class="book-desc">Gentle enough for the most delicate skin. Housed in minimalist, elegant boxes designed to complement luxury hotel suites and premium lounges.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.10.jpeg" alt="M-Fold Towels" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">M-Fold Hand Towels</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Interleaved</span><span class="badge">High Traffic</span></div>
+                        <p class="book-desc">Seamless washroom hygiene. Our intelligent pull-system guarantees single-dispense efficiency, reducing waste while maintaining rapid absorbency.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.11 (2).jpeg" alt="Cocktail Napkins" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">Cocktail Napkins</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Beverage Safe</span><span class="badge">Premium</span></div>
+                        <p class="book-desc">The perfect companion for your premium beverages. Highly absorbent to handle condensation, keeping your bar and serving trays flawlessly spotless.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.10 (2).jpeg" alt="Pocket Tissues" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">Pocket Tissues</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Travel Size</span><span class="badge">3 Ply</span></div>
+                        <p class="book-desc">On-the-go hygiene without compromise. Compact luxury that fits right in your pocket, ensuring our signature premium touch is always within reach.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.09 (1).jpeg" alt="Dispenser Napkins" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">Pop-up Dispenser Napkins</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">QSR Ready</span><span class="badge">Economic</span></div>
+                        <p class="book-desc">Designed for high-traffic dining environments. Perfectly interfolded for smooth single-pull dispensing, ensuring cost-efficiency without sacrificing quality.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.09 (2).jpeg" alt="C-Fold Towels" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">C-Fold Hand Towels</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Classic Fold</span><span class="badge">High Absorbency</span></div>
+                        <p class="book-desc">The traditional standard for washroom hygiene. Engineered for rapid and effective hand-drying, significantly reducing the number of towels needed per user.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.12 (1).jpeg" alt="Jumbo Rolls" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">Jumbo Roll Tissues (JRT)</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">High Capacity</span><span class="badge">Commercial</span></div>
+                        <p class="book-desc">Built strictly for scale. Our JRT rolls minimize maintenance and replacement time in busy commercial restrooms while continuing to deliver reliable quality.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.13 (2).jpeg" alt="Eco Friendly" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">Our Green Commitment</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Sustainable</span><span class="badge">Responsible</span></div>
+                        <p class="book-desc">Luxury should not cost the earth. We ensure responsible sourcing of our virgin pulp, optimizing our manufacturing processes for a much greener tomorrow.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.17.jpeg" alt="Toilet Rolls" class="pop-item">
+                        </div>
+                        <h3 class="book-title">Cloud-Soft Toilet Rolls</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">6 Pack</span><span class="badge">Skin Friendly</span></div>
+                        <p class="book-desc">The true epitome of washroom luxury. Dermatologically tested to dissolve effortlessly while offering robust, uncompromising comfort.</p>
+                    </div>
+                    <div class="book-back pop-target">
+                        <div class="pop-container">
+                            <img src="WhatsApp Image 2026-04-15 at 00.08.11.jpeg" alt="Kitchen Towels" class="pop-item">
+                        </div>
+                        <h3 class="book-title">Diamond-Weave Kitchen Rolls</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">2-in-1</span><span class="badge">Heavy Duty</span></div>
+                        <p class="book-desc">Your ultimate culinary shield. Advanced weave technology locks in spills instantly. From heavy kitchen grease to light surface wipes, it remains unyielding.</p>
+                    </div>
+                </div>
+
+                <div class="book-page">
+                    <div class="book-front pop-target">
+                        <div class="pop-container">
+                            <img src="chefusingtissuepaper.jpeg" alt="Chef Lifestyle" class="pop-item" style="border-radius: 8px;">
+                        </div>
+                        <h3 class="book-title">The Industry Benchmark</h3>
+                        <div class="badge-container" style="justify-content: center;"><span class="badge">Trusted by Experts</span></div>
+                        <p class="book-desc">Endorsed by elite hoteliers, executive chefs, and event caterers. Shree Paras Nath stands as the silent, reliable backbone of flawless hospitality.</p>
+                    </div>
+                    <div class="book-back page-cover">
+                        <h3 class="book-title" style="color: var(--accent-gold);">Upgrade Your Supply</h3>
+                        <p class="book-desc" style="margin-bottom: 20px; color: white;">Join the hundreds of premium establishments who trust Shree Paras Nath for their wholesale needs.</p>
+                        <a href="tel:9999379979" style="background: var(--accent-gold); color: var(--accent-blue); text-decoration: none; padding: 10px 20px; border-radius: 30px; font-weight: 600; font-size: 1rem;">Contact Us</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="book-controls anim-fade-up delay-2">
+            <button class="book-btn" id="book-prev" disabled>◀ Previous</button>
+            <button class="book-btn print-book-btn" id="print-book-btn">🖨️ Save Book to PDF</button>
+            <button class="book-btn" id="book-next">Next ▶</button>
+        </div>
+    </section>
+    <footer class="footer">
+        <h2 class="anim-text-reveal">Ready to Upgrade Your Supply?</h2>
+        <p class="anim-fade-up delay-1" style="font-size: 1.1rem; margin-bottom: 20px; font-weight: 300;">Partner with us for consistent, premium wholesale rates.</p>
+        
+        <ul class="anim-fade-up delay-2" style="list-style: none; display: flex; justify-content: center; gap: 30px; margin-bottom: 40px; flex-wrap: wrap;">
+            <li>✓ Premium Quality</li>
+            <li>✓ Virgin Content</li>
+            <li>✓ Bulk Supply</li>
+        </ul>
+
+        <a href="tel:9999379979" class="footer-cta anim-fade-up delay-3">📞 Call / WhatsApp: +91 99993 79979</a>
+        
+        <div style="margin-top: 80px; font-size: 0.9rem; opacity: 0.5;">
+            &copy; 2026 Shree Paras Nath Tissues. A Touch Above The Rest.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- GUARANTEED SCROLL ANIMATIONS ---
+            const observerOptions = {
+                root: null,
+                rootMargin: '50px 0px 50px 0px', 
+                threshold: 0 
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.anim-fade-up, .anim-text-reveal, .anim-3d-lift').forEach(el => revealObserver.observe(el));
+
+            // --- NAVBAR HIDE/SHOW ---
+            let lastScrollTop = 0;
+            const navbar = document.getElementById('navbar');
+
+            window.addEventListener('scroll', () => {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    navbar.style.transform = 'translateY(-100%)';
+                } else {
+                    navbar.style.transform = 'translateY(0)';
+                }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            }, { passive: true });
+
+            
+            // --- 🌟 FOOLPROOF MATH & CENTERING FLIPBOOK LOGIC 🌟 ---
+            const flipbookPages = document.querySelectorAll('.flipbook .book-page');
+            const btnPrev = document.getElementById('book-prev');
+            const btnNext = document.getElementById('book-next');
+            const flipbook = document.getElementById('flipbook');
+            
+            let currentBookPage = 1;
+            const totalBookPages = flipbookPages.length;
+
+            // Ensure correct stacking
+            flipbookPages.forEach((page, idx) => {
+                page.style.zIndex = totalBookPages - idx;
+            });
+
+            function updateBookState() {
+                btnPrev.disabled = currentBookPage === 1;
+                btnNext.disabled = currentBookPage === totalBookPages + 1;
+
+                // Perfect mobile centering logic
+                let xShift = '0%';
+                if (currentBookPage === 1) {
+                    xShift = '0%'; 
+                } else if (currentBookPage === totalBookPages + 1) {
+                    xShift = '100%'; 
+                } else {
+                    xShift = '50%'; 
+                }
+
+                flipbook.style.transform = `translateX(${xShift})`;
+
+                // 3D Popout Logic
+                document.querySelectorAll('.pop-target').forEach(el => el.classList.remove('active-pop'));
+                
+                setTimeout(() => {
+                    if (currentBookPage <= totalBookPages) {
+                        let frontPage = flipbookPages[currentBookPage - 1].querySelector('.book-front');
+                        if(frontPage && frontPage.classList.contains('pop-target')) {
+                            frontPage.classList.add('active-pop');
+                        }
+                    }
+                    if (currentBookPage > 1) {
+                        let backPage = flipbookPages[currentBookPage - 2].querySelector('.book-back');
+                        if(backPage && backPage.classList.contains('pop-target')) {
+                            backPage.classList.add('active-pop');
+                        }
+                    }
+                }, 600); // Wait for page to turn
+            }
+
+            btnNext.addEventListener('click', () => {
+                if (currentBookPage <= totalBookPages) {
+                    flipbookPages[currentBookPage - 1].classList.add('flipped');
+                    flipbookPages[currentBookPage - 1].style.zIndex = currentBookPage;
+                    currentBookPage++;
+                    updateBookState();
+                }
+            });
+
+            btnPrev.addEventListener('click', () => {
+                if (currentBookPage > 1) {
+                    flipbookPages[currentBookPage - 2].classList.remove('flipped');
+                    flipbookPages[currentBookPage - 2].style.zIndex = totalBookPages - currentBookPage + 2;
+                    currentBookPage--;
+                    updateBookState();
+                }
+            });
+
+            updateBookState();
+
+            // --- PRINT BOOK ONLY LOGIC ---
+            const btnPrintBook = document.getElementById('print-book-btn');
+            btnPrintBook.addEventListener('click', () => {
+                document.body.classList.add('print-book-only');
+                window.print();
+            });
+
+            window.addEventListener('afterprint', () => {
+                document.body.classList.remove('print-book-only');
+            });
+        });
+    </script>
+</body>
+</html>
